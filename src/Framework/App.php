@@ -28,9 +28,18 @@ class App
         $this->router->dispatch($path, $method, $this->container);
     }
 
-    public function get(string $path, array $controller)
+    public function get(string $path, array $controller): App
     {
         $this->router->add('GET', $path, $controller);
+
+        return $this;
+    }
+
+    public function post(string $path, array $controller): App
+    {
+        $this->router->add('POST', $path, $controller);
+
+        return $this;
     }
 
     public function addMiddleware(string $middleware)
@@ -38,8 +47,21 @@ class App
         $this->router->addMiddleware($middleware);
     }
 
-    public function post(string $path, array $controller)
+
+    public function add(string $middleware)
     {
-        $this->router->add('POST', $path, $controller);
+        $this->router->addRouteMiddleware($middleware);
+    }
+
+    public function delete(string $path, array $controller): App
+    {
+        $this->router->add('DELETE', $path, $controller);
+
+        return $this;
+    }
+
+    public function setErrorHandler(array $controller)
+    {
+        $this->router->setErrorHandler($controller);
     }
 }
